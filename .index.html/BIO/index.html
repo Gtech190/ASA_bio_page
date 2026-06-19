@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amos Samuel Ayanfeoluwa — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0B1120;
+      --navy-mid: #131d30;
+      --amber: #F5A623;
+      --amber-dim: rgba(245,166,35,0.15);
+      --cream: #EDE9DF;
+      --muted: #8A93A8;
+      --card: #111927;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 6vw;
+      background: rgba(11,17,32,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,166,35,0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+
+    .nav-logo span { color: var(--amber); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--amber); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 6vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { max-width: 780px; }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero h1 .name-highlight {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 .name-highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0;
+      width: 100%; height: 4px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: underlineReveal 0.8s 0.6s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+
+    @keyframes underlineReveal {
+      to { transform: scaleX(1); }
+    }
+
+    .hero-sub {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #9aa3b8;
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { background: #ffc147; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(245,166,35,0.4);
+      color: var(--cream);
+    }
+
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1.2s both;
+    }
+
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: scrollPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    section { padding: 6rem 6vw; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .divider {
+      width: 3rem; height: 3px;
+      background: var(--amber);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #9aa3b8;
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+    }
+
+    .about-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .fact-card {
+      background: var(--card);
+      border: 1px solid rgba(245,166,35,0.1);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .fact-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .fact-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .fact-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .skills-bg { background: var(--navy-mid); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid rgba(245,166,35,0.08);
+      border-radius: 10px;
+      padding: 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(245,166,35,0.35);
+      transform: translateY(-3px);
+    }
+
+    .skill-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: var(--amber-dim);
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      margin: 0.2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid rgba(245,166,35,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(245,166,35,0.3); }
+
+    .project-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #1a2840 0%, #0f1d2e 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid rgba(245,166,35,0.08);
+    }
+
+    .project-body { padding: 1.4rem; }
+
+    .project-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-bg { background: var(--navy-mid); }
+
+    .contact-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-inner .section-label,
+    .contact-inner .section-title { text-align: center; }
+
+    .contact-inner .divider { margin: 0 auto 2.5rem; }
+
+    .contact-inner p {
+      color: #9aa3b8;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 6vw;
+      border-top: 1px solid rgba(245,166,35,0.08);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer span { color: var(--amber); }
+
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">A<span>.</span>S<span>.</span>A</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">👋 Hello, I'm</p>
+      <h1>
+        <span class="name-highlight">Amos Samuel</span><br>
+        Ayanfeoluwa
+      </h1>
+      <p class="hero-sub">Frontend Developer &amp; Creative Technologist</p>
+      <p class="hero-desc">
+        I craft clean, accessible, and beautifully functional web experiences.
+        Passionate about turning ideas into pixels — one thoughtful line of code at a time.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About Me</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm Amos — a developer with a love for elegant UI and the kind of code that other developers actually enjoy reading. I believe the best interfaces are the ones users never have to think about.</p>
+        <p>My journey into tech started with curiosity, a browser dev-tools panel, and a lot of "what does this CSS property do?" Since then I've built everything from personal pages to full-stack prototypes, always chasing the overlap between design and engineering.</p>
+        <p>When I'm not coding, I'm thinking about how the internet works, reading about human-centered design, or planning my next project.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-card">
+          <div class="fact-icon">🎓</div>
+          <div>
+            <h4>Education</h4>
+            <p>Studying Web Development — Phase 1: Foundations (HTML, CSS &amp; how the web works)</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🌍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Based in Nigeria — building for the web, everywhere</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">🚀</div>
+          <div>
+            <h4>Currently</h4>
+            <p>Working through a 6-month Frontend + Backend roadmap, week by week</p>
+          </div>
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon">💡</div>
+          <div>
+            <h4>Interests</h4>
+            <p>Semantic HTML, accessible design, browser internals, clean CSS architecture</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-bg">
+    <div class="section-label">What I Know</div>
+    <div class="section-title">Skills &amp; Tools</div>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>🌐 Web Fundamentals</h4>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">Semantic Markup</span>
+        <span class="skill-tag">Accessibility</span>
+        <span class="skill-tag">HTTP Basics</span>
+      </div>
+      <div class="skill-card">
+        <h4>🎨 Styling</h4>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Flexbox</span>
+        <span class="skill-tag">Grid</span>
+        <span class="skill-tag">Responsive Design</span>
+      </div>
+      <div class="skill-card">
+        <h4>⚡ In Progress</h4>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">DOM Manipulation</span>
+        <span class="skill-tag">React</span>
+      </div>
+      <div class="skill-card">
+        <h4>🛠 Tools</h4>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Chrome DevTools</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">What I've Built</div>
+    <div class="section-title">Projects</div>
+    <div class="divider"></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb">🧑‍💻</div>
+        <div class="project-body">
+          <div class="project-tag">HTML · CSS</div>
+          <h3>Personal Bio Page</h3>
+          <p>This very page — a structured, responsive portfolio built with semantic HTML and modern CSS layout techniques.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">📰</div>
+        <div class="project-body">
+          <div class="project-tag">HTML · CSS</div>
+          <h3>Blog Layout</h3>
+          <p>A clean editorial blog layout with card-based article listing and a single post reader view. Static, fast, fully responsive.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb">🏗</div>
+        <div class="project-body">
+          <div class="project-tag">Coming Soon</div>
+          <h3>JavaScript Project</h3>
+          <p>Next up on the roadmap — an interactive UI built with vanilla JS as part of Phase 2 of the frontend course.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-bg">
+    <div class="contact-inner">
+      <div class="section-label">Say Hello</div>
+      <div class="section-title">Get In Touch</div>
+      <div class="divider"></div>
+      <p>I'm always open to new conversations — whether it's about a project, a collaboration, or just talking tech. Drop a message and I'll get back to you.</p>
+      <div class="contact-links">
+        <a href="mailto:amos@example.com" class="btn btn-primary">✉ Email Me</a>
+        <a href="#" class="btn btn-outline">LinkedIn</a>
+        <a href="#" class="btn btn-outline">GitHub</a>
+        <a href="#" class="btn btn-outline">Twitter / X</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed &amp; built by <span>Amos Samuel Ayanfeoluwa</span> · 2025</p>
+  </footer>
+
+</body>
+</html>
